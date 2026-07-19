@@ -57,7 +57,7 @@ export function NewChatDialog({ children }: { children: React. ReactNode }) {
         setOpen(newOpen);
     if (!newOpen) {
         setSelectedUsers([]);
-        setGroupName ("'");
+        setGroupName ("");
         }
     };
     const handleCreateChat = async () => {
@@ -137,7 +137,7 @@ export function NewChatDialog({ children }: { children: React. ReactNode }) {
                             </div>
                             ))}
                         </div>
-                        {selectedUsers. length > 1 && ( 
+                        {selectedUsers.length > 1 && ( 
                             <div className="space-y-2">
                                 <label
                                 htmlFor="groupName"
@@ -170,11 +170,11 @@ export function NewChatDialog({ children }: { children: React. ReactNode }) {
                             Cancel 
                         </Button>
                     <Button
-                        disabled={selectedUsers. length === 0} 
+                        disabled={selectedUsers.length === 0} 
                         onClick={handleCreateChat}
                         >
-                        {selectedUsers. length > 1
-                            ? `Create Group Chat (${selectedUsers. length + 1} members)` 
+                        {selectedUsers.length > 1
+                            ? `Create Group Chat (${selectedUsers.length + 1} members)` 
                             : selectedUsers.length === 1
                                 ? "Start Chat"
                                 : "Create Chat"}

@@ -1,6 +1,7 @@
 import { streamClient } from "@/lib/stream-server";
 
 export const useCreateNewChat = () => {
+    
     const createNewChat = async ({
         members,
         createdBy, 
@@ -10,7 +11,8 @@ export const useCreateNewChat = () => {
         createdBy: string;
         groupName?: string;
     }) => {
-        const isGroupChat = members.length > 2;
+        const uniqueMembers = Array.from(new Set(members));
+        const isGroupChat = uniqueMembers.length > 2;
         if (!isGroupChat){
             const existingChannel = await streamClient.queryChannels(
                 {
@@ -28,7 +30,7 @@ export const useCreateNewChat = () => {
                 members.length === 2 &&
                 members.every((member) => channelMembers.includes(member))
                 ){
-                    console. log("Existing 1-1 chat found");
+                    console.log("Existing 1-1 chat found");
                     return channel;
                 }
             }
@@ -43,10 +45,12 @@ export const useCreateNewChat = () => {
             members,
             created_by_id: createdBy,
         };
-        if(!isGroupChat){
+        if(isGroupChat){
             channelData.name=
-                groupName || `Group chat (${members.length} members)`;
+                groupName?.trim() || `Group chat (${members.length} members)`;
         }
+
+
 
         const channel = streamClient.channel(
             isGroupChat ? "team" : "messaging",

@@ -25,12 +25,12 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
+import { ChannelList, WithComponents } from "stream-chat-react";
 import { Button } from "@/components/ui/button";
 import { LoadingSpinner } from "./ui/LoadingSpinner";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { LogOut, User } from "lucide-react";
-import { ChannelList } from "stream-chat-react";
 import { ChannelFilters, ChannelSort } from "stream-chat";
 import { NewChatDialog } from "./ui/NewChatDialog";
 import "stream-chat-react/dist/css/index.css";
@@ -55,7 +55,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const sort: ChannelSort = {
   last_message_at: -1,
   };
-
+  const CustomChannelListItemActionButtons = () => null;
   
   return (
     <Sidebar variant="floating" {...props}>
@@ -140,6 +140,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 
             {/**Channels List*/}
             <div className="flex-1 overflow-y-auto">
+            <WithComponents overrides={{ ChannelListItemActionButtons: CustomChannelListItemActionButtons }}>
             <ChannelList 
               filters={filters}
               sort={sort}
@@ -156,6 +157,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 </div>
               )}
             />
+            </WithComponents>
             </div>
 
         </SidebarGroup>
