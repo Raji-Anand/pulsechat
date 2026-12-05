@@ -1,36 +1,112 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PulseChat
 
-## Getting Started
+A full-stack, real-time messaging app built with Next.js, PostgreSQL and Stream.
 
-First, run the development server:
+**Live demo:** [pulsechat-eight.vercel.app](https://pulsechat-eight.vercel.app/)
+
+---
+
+## Features
+
+- **Real-time messaging:** live conversations with reactions and read receipts
+- **Group chats:** create channels and add other users
+- **User discovery:** find people on the platform and start a conversation
+- **Video calls:** one-click calls powered by Stream Video
+- **Authentication:** sign up, log in and persistent sessions with Better Auth
+- **Responsive UI:** built from 18+ reusable React components and 4 custom hooks
+
+## Tech stack
+
+| Layer | Tools |
+|---|---|
+| Framework | Next.js 16 (App Router), React 19, TypeScript |
+| UI | Tailwind CSS v4, shadcn/ui, lucide-react |
+| Forms and validation | React Hook Form, Zod |
+| Auth | Better Auth |
+| Database | PostgreSQL (Neon) with Prisma ORM |
+| Real-time chat | Stream Chat (`stream-chat`, `stream-chat-react`) |
+| Video | Stream Video (`@stream-io/video-react-sdk`) |
+| Hosting | Vercel |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    B[Browser<br/>React UI + hooks] -- HTTP --> N[Next.js<br/>App Router + API routes]
+    N -- Prisma --> DB[(PostgreSQL)]
+    N -- signs user token --> S[Stream]
+    B <-- websocket: messages, reactions, calls --> S
+```
+
+- **Next.js** serves the UI and the API routes.
+- **Better Auth** handles sign-up, login and sessions. User and session data are stored in **PostgreSQL** through **Prisma** (4 relational models).
+- The server signs a **Stream** user token for each logged-in user. The browser then connects to Stream directly, so messages, reactions, read receipts and calls arrive in real time without polling the server.
+
+## Getting started
+
+### Prerequisites
+
+- Node.js 20+
+- A PostgreSQL database (for example a free [Neon](https://neon.tech) project)
+- A [Stream](https://getstream.io) account (API key and secret)
+
+### 1. Clone and install
+
+```bash
+git clone https://github.com/Raji-Anand/pulsechat.git
+cd pulsechat
+npm install
+```
+
+### 2. Set environment variables
+
+Create a `.env` file in the project root:
+
+```bash
+DATABASE_URL="postgresql://..."
+BETTER_AUTH_SECRET="a-long-random-string"
+BETTER_AUTH_URL="http://localhost:3000"
+NEXT_PUBLIC_STREAM_API_KEY="your-stream-api-key"
+STREAM_API_SECRET="your-stream-api-secret"
+```
+
+### 3. Set up the database
+
+```bash
+npx prisma migrate dev
+```
+
+### 4. Run it
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Build for production |
+| `npm run start` | Run the production build |
+| `npm run lint` | Lint with ESLint |
 
-## Learn More
+## What I learned
 
-To learn more about Next.js, take a look at the following resources:
+- Splitting responsibilities between my own backend (auth, users, data) and a managed real-time service (Stream), and keeping the secret key on the server by issuing short-lived user tokens.
+- Modeling relational data with Prisma and running migrations against a hosted Postgres database.
+- Structuring a Next.js App Router project around reusable components and custom hooks so new chat features don't mean rewriting screens.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Roadmap
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- [ ] Typing indicators and online presence
+- [ ] File and image sharing
+- [ ] Message search
+- [ ] Tests for API routes
 
-## Deploy on Vercel
+## Author
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Rajeswari Anand** · CS + Math at UMass Amherst
+[GitHub](https://github.com/Raji-Anand) · [LinkedIn](https://www.linkedin.com/in/rajeswari-archunan-anand-9599731b5/) · raji.anand.dxb@gmail.com
